@@ -1,5 +1,3 @@
-import mysql.connector
-
 from services.bank import Bank
 
 
@@ -24,12 +22,7 @@ def main():
     print("       SMART BANKING SYSTEM")
     print("================================")
 
-    try:
-        bank = Bank("SmartBank")
-    except (mysql.connector.Error, ValueError) as exc:
-        print(f"Database connection failed: {exc}")
-        print("Check your MySQL server and .env settings (DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME).")
-        return
+    bank = Bank("SmartBank")
 
     while True:
         print(f"\n====== {bank.bank_name.upper()} ======")
